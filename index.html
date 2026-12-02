@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Return of the Huarango — IELTS Reading (B1+/B2)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
+          },
+          colors: {
+            sand: {
+              50: '#FAF8F5',
+              100: '#F4EFE6',
+              200: '#E8DEC8',
+              300: '#D6C5A3',
+            },
+            sage: {
+              50: '#F2F6F3',
+              100: '#E0EBE3',
+              200: '#C2D6C8',
+              600: '#3D6B52',
+              700: '#2E5440',
+              800: '#234131',
+              900: '#1A3024',
+            },
+            amberwarm: {
+              50: '#FDF8EE',
+              100: '#F9EED6',
+              500: '#C98A2C',
+              600: '#A66F1E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar for clean botanical aesthetic */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4EFE6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C2D6C8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3D6B52;
+    }
+    .highlight-mark {
+      background-color: #F9EED6;
+      border-bottom: 2px solid #C98A2C;
+      border-radius: 3px;
+      padding: 0 2px;
+      cursor: pointer;
+    }
+    .passage-sentence {
+      transition: background-color 0.15s ease;
+      border-radius: 4px;
+      padding: 1px 2px;
+    }
+    .passage-sentence:hover {
+      background-color: rgba(201, 138, 44, 0.12);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-sand-50 text-stone-800 font-sans antialiased selection:bg-amberwarm-100 selection:text-stone-900">
+
+  <!-- Sticky Top Header & Progress Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-sand-200 shadow-sm">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-sage-700 text-white flex items-center justify-center shadow-sm shrink-0">
+          <!-- Botanical Tree SVG Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22v-9"/>
+            <path d="M15.14 8.86a4 4 0 0 0-6.28 0"/>
+            <path d="M17.5 13a5.5 5.5 0 1 0-11 0c0 1.66 1.34 3 3 3h5c1.66 0 3-1.34 3-3Z"/>
+            <path d="M8 22h8"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-serif font-bold text-lg sm:text-xl text-sage-900 leading-tight">The Return of the Huarango</h1>
+            <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-sage-100 text-sage-800 border border-sage-200">IELTS Reading · B1+/B2</span>
+            <span class="hidden md:inline-flex px-2.5 py-0.5 text-xs font-medium rounded-full bg-sand-100 text-stone-600">30–35 min</span>
+          </div>
+          <p class="text-xs text-stone-500 hidden sm:block">Interactive Lesson: Lead-in, Vocabulary, Skimming &amp; Scanning</p>
+        </div>
+      </div>
+
+      <!-- Controls: Score, Passage Toggle, Teacher Key, Reset -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <!-- Live Score Pill -->
+        <div class="flex items-center gap-2 bg-sand-100 border border-sand-200 px-3 py-1.5 rounded-xl">
+          <span class="text-xs font-medium text-stone-600">Auto-Score:</span>
+          <span id="global-score" class="text-sm font-bold text-sage-800">0 / 28</span>
+        </div>
+
+        <!-- Toggle Reading Passage -->
+        <button id="toggle-passage-btn" onclick="togglePassagePanel()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-sage-50 text-sage-800 border border-sage-200 hover:bg-sage-100 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <span id="toggle-passage-label">Hide Text</span>
+        </button>
+
+        <!-- Teacher's Key Button -->
+        <button onclick="openTeacherModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-amberwarm-500 text-white hover:bg-amberwarm-600 shadow-sm transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+          <span>Teacher's Key</span>
+        </button>
+
+        <!-- Reset Button -->
+        <button onclick="openResetConfirm()" title="Reset all answers" class="p-2 rounded-xl text-stone-500 hover:text-rose-600 hover:bg-rose-50 border border-transparent hover:border-rose-200 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace: Split Screen Layout -->
+  <main class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6">
+    <div id="workspace-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN: Interactive Reading Passage (5 cols on lg) -->
+      <aside id="passage-panel" class="lg:col-span-5 lg:sticky lg:top-20 bg-white rounded-2xl border border-sand-200 shadow-sm overflow-hidden flex flex-col max-h-[82vh]">
+        <div class="bg-sage-800 text-white px-5 py-3.5 flex items-center justify-between gap-2 shrink-0">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider font-semibold text-sage-200 block">Reading Passage · Numbered Paragraphs (1–8)</span>
+            <h2 class="font-serif font-bold text-base sm:text-lg">The Return of the Huarango</h2>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="clearHighlights()" class="text-xs px-2.5 py-1 rounded-lg bg-sage-700 hover:bg-sage-600 text-sage-100 border border-sage-600 transition" title="Clear highlighted phrases">
+              Clear Marks
+            </button>
+          </div>
+        </div>
+
+        <!-- Helper Tip Banner -->
+        <div class="bg-amberwarm-50 border-b border-amberwarm-100 px-4 py-2 text-xs text-stone-700 flex items-center justify-between gap-2 shrink-0">
+          <span>💡 <strong>Tip:</strong> Click any sentence or phrase to highlight evidence while skimming &amp; scanning.</span>
+        </div>
+
+        <!-- Passage Text Body -->
+        <div id="passage-content" class="p-5 sm:p-6 overflow-y-auto space-y-4 font-serif text-[15px] leading-relaxed text-stone-800">
+          <p class="italic text-stone-600 text-sm border-l-2 border-sage-600 pl-3 font-sans">
+            The arid valleys of southern Peru are welcoming the return of a native plant that could transform the lives of local people and help restore the desert ecosystem.
+          </p>
+
+          <!-- Paragraph 1 -->
+          <div class="relative pl-7">
+            <span class="absolute left-0 top-0.5 w-5 h-5 rounded-md bg-sage-100 text-sage-800 font-sans font-bold text-xs flex items-center justify-center border border-sage-200">1</span>
+            <p>
+              <span class="passage-sentence">The south coast of Peru is a narrow, 2,000-kilometre-long strip of desert squeezed between the Andes and the Pacific Ocean.</span>
+              <span class="passage-sentence">It is also one of the most fragile ecosystems on Earth.</span>
+              <span class="passage-sentence">It hardly ever rains there, and the only year-round source of water is located tens of metres below the surface.</span>
+              <span class="passage-sentence">This is why the huarango tree is so suited to life there: it has the longest roots of any tree in the world.</span>
+              <span class="passage-sentence">They stretch down 50–80 metres and, as well as sucking up water for the tree, they bring it into the higher subsoil, creating a water source for other plant life.</span>
+            </p>
+          </div>
+
+          <!-- Paragraph 2 -->
+          <div class="relative pl-7">
+            <span class="absolute left-0 top-0.5 w-5 h-5 rounded-md bg-sage-100 text-sage-800 font-sans font-bold text-xs flex items-center justify-center border border-sage-200">2</span>
+            <p>
+              <span class="passage-sentence">Dr David Beresford-Jones, archaeobotanist at Cambridge University, has been studying the role of the huarango tree in landscape change in the Lower Ica Valley in southern Peru.</span>
+              <span class="passage-sentence">He believes the huarango was key to the ancient people’s diet and, because it could reach deep water sources, it allowed local people to withstand years of drought when their other crops failed.</span>
+              <span class="passage-sentence">But over the centuries huarango trees were gradually replaced with crops.</span>
+              <span class="passage-sentence">Cutting down native woodland leads to erosion, as there is nothing to keep the soil in place.</span>
+              <span class="passage-sentence">So when the huarangos go, the land turns into a desert.</span>
+              <span class="passage-sentence">Nothing grows at all in the Lower Ica Valley now.</span>
+            </p>
+          </div>
+
+          <!-- Paragraph 3 -->
+          <div class="relative pl-7">
+            <span class="absolute left-0 top-0.5 w-5 h-5 rounded-md bg-sage-100 text-sage-800 font-sans font-bold text-xs flex items-center justify-center border border-sage-200">3</span>
+            <p>
+              <span class="passage-sentence">For centuries the huarango tree was vital to the people of the neighbouring Middle Ica Valley too.</span>
+              <span class="passage-sentence">They grew vegetables under it and ate products made from its seed pods.</span>
+              <span class="passage-sentence">Its leaves and bark were used for herbal remedies, while its branches were used for charcoal for cooking and heating, and its trunk was used to build houses.</span>
+              <span class="passage-sentence">But now it is starting to disappear rapidly from the region.</span>
+              <span class="passage-sentence">The majority of the remaining huarango forests in the valley have been cleared for fuel and agriculture.</span>
+            </p>
+          </div>
+
+          <!-- Paragraph 4 -->
+          <div class="relative pl-7">
+            <span class="absolute left-0 top-0.5 w-5 h-5 rounded-md bg-sage-100 text-sage-800 font-sans font-bold text-xs flex items-center justify-center border border-sage-200">4</span>
+            <p>
+              <span class="passage-sentence">According to botanist Oliver Whaley of the Royal Botanic Gardens at Kew, who is leading a project to restore the woodland, 99 per cent of the huarango forest that existed 1,000 years ago has already gone.</span>
+              <span class="passage-sentence">‘It’s not just the tree that is disappearing, it is the whole ecosystem,’ he says.</span>
+              <span class="passage-sentence">To reverse this decline, Whaley realised he needed to get local people involved.</span>
+              <span class="passage-sentence">He set up a huarango festival to reinstate a sense of pride in their eco-heritage, and helped local schoolchildren plant thousands of trees.</span>
+            </p>
+          </div>
+
+          <!-- Paragraph 5 -->
+          <div class="relative pl-7">
+            <span class="absolute left-0 top-0.5 w-5 h-5 rounded-md bg-sage-100 text-sage-800 font-sans font-bold text-xs flex items-center justify-center border border-sage-200">5</span>
+            <p>
+              <span class="passage-sentence">‘In order to get people interested in habitat restoration, you need to plant a tree that is useful to them,’ says Whaley.</span>
+              <span class="passage-sentence">So, he has been working with local families to attempt to create a sustainable income from the huarangos by turning their products into foodstuffs.</span>
+              <span class="passage-sentence">‘Boil up the pods and you get a thick, brown liquid that tastes like molasses,’ Whaley explains.</span>
+              <span class="passage-sentence">‘You can use it in drinks or pour it over pancakes, and the pods can be ground into flour to make cakes.’</span>
+              <span class="passage-sentence">The seeds can also be roasted to make a coffee substitute.</span>
+            </p>
+          </div>
+
+          <!-- Paragraph 6 -->
+          <div class="relative pl-7">
+            <span class="absolute left-0 top-0.5 w-5 h-5 rounded-md bg-sage-100 text-sage-800 font-sans font-bold text-xs flex items-center justify-center border border-sage-200">6</span>
+            <p>
+              <span class="passage-sentence">One local farmer, Alberto Benevides, has been planting huarango trees on his land for 13 years and now produces syrup and flour from their pods.</span>
+              <span class="passage-sentence">He sells these products at an organic farmers’ market in Lima.</span>
+              <span class="passage-sentence">His farm is relatively small and doesn’t yet provide him with enough to live on, but he hopes this will change.</span>
+              <span class="passage-sentence">‘The organic market is growing rapidly in Peru,’ Benevides says.</span>
+              <span class="passage-sentence">‘I am investing in the future.’</span>
+            </p>
+          </div>
+
+          <!-- Paragraph 7 -->
+          <div class="relative pl-7">
+            <span class="absolute left-0 top-0.5 w-5 h-5 rounded-md bg-sage-100 text-sage-800 font-sans font-bold text-xs flex items-center justify-center border border-sage-200">7</span>
+            <p>
+              <span class="passage-sentence">But even if Whaley can convince the local people to fall in love with the huarango again, there is still the threat of the larger farms.</span>
+              <span class="passage-sentence">Some of these cut across the forests and break up the corridors that allow the essential movement of mammals, birds and pollen up and down the narrow river strip.</span>
+              <span class="passage-sentence">In the hope of counteracting this, he’s persuading farmers to let him plant forest corridors on their land.</span>
+              <span class="passage-sentence">He believes the extra woodland will also benefit the farms by reducing their water usage through a lowering of evaporation and providing a refuge for bio-control insects.</span>
+            </p>
+          </div>
+
+          <!-- Paragraph 8 -->
+          <div class="relative pl-7">
+            <span class="absolute left-0 top-0.5 w-5 h-5 rounded-md bg-sage-100 text-sage-800 font-sans font-bold text-xs flex items-center justify-center border border-sage-200">8</span>
+            <p>
+              <span class="passage-sentence">‘If we can record biodiversity and see how it all works, then we’re in a good position to move on from there,’ says Whaley.</span>
+              <span class="passage-sentence">‘Desert habitats can reduce down to very little,’ he adds, ‘which is why it is so important to protect what remains.’</span>
+              <span class="passage-sentence">If the project succeeds in southern Peru, Whaley believes the same model could be used to restore arid ecosystems in other parts of the world.</span>
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN: Interactive Lesson Stages (7 cols on lg) -->
+      <div id="tasks-column" class="lg:col-span-7 space-y-6">
+
+        <!-- Stage Navigation Tabs -->
+        <nav class="bg-white p-2 rounded-2xl border border-sand-200 shadow-sm flex flex-wrap gap-1.5">
+          <a href="#stage-1" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-sage-50 text-sage-800 hover:bg-sage-100 transition">1. Lead-in</a>
+          <a href="#stage-2" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-sage-50 text-sage-800 hover:bg-sage-100 transition">2. Key Vocabulary</a>
+          <a href="#stage-3" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-sage-50 text-sage-800 hover:bg-sage-100 transition">3. Skimming</a>
+          <a href="#stage-4" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium bg-sage-50 text-sage-800 hover:bg-sage-100 transition">4. Scanning</a>
+        </nav>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 1: LEAD-IN                                        -->
+        <!-- ========================================================= -->
+        <section id="stage-1" class="bg-white rounded-2xl border border-sand-200 shadow-sm overflow-hidden">
+          <div class="bg-sage-50 border-b border-sand-200 px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sage-700">Stage 1 · Pre-Reading</span>
+              <h2 class="text-lg sm:text-xl font-bold text-stone-900">1. Lead-in — A tree worth planting?</h2>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white text-sage-800 border border-sage-200">⏱ 5 min</span>
+          </div>
+
+          <div class="p-6 space-y-6">
+            <!-- Task 1A -->
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-semibold text-stone-900">A. Make a decision (Work in pairs)</h3>
+                <span id="leadin-count-badge" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-sand-100 text-stone-700">0 / 2 selected</span>
+              </div>
+              <p class="text-sm text-stone-600">
+                Imagine your town is in a desert valley. It hardly ever rains, and you can plant only one type of tree. Choose the <strong>two most important things</strong> the tree should do. Explain your choices.
+              </p>
+
+              <div id="leadin-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <label class="leadin-card flex items-center gap-3 p-3 rounded-xl border border-sand-200 bg-sand-50/60 hover:bg-sage-50/70 cursor-pointer transition">
+                  <input type="checkbox" value="provide food for local people" class="leadin-checkbox w-4 h-4 rounded text-sage-700 focus:ring-sage-600" />
+                  <span class="text-sm font-medium text-stone-800">Provide food for local people.</span>
+                </label>
+                <label class="leadin-card flex items-center gap-3 p-3 rounded-xl border border-sand-200 bg-sand-50/60 hover:bg-sage-50/70 cursor-pointer transition">
+                  <input type="checkbox" value="help other plants get water" class="leadin-checkbox w-4 h-4 rounded text-sage-700 focus:ring-sage-600" />
+                  <span class="text-sm font-medium text-stone-800">Help other plants get water.</span>
+                </label>
+                <label class="leadin-card flex items-center gap-3 p-3 rounded-xl border border-sand-200 bg-sand-50/60 hover:bg-sage-50/70 cursor-pointer transition">
+                  <input type="checkbox" value="keep the soil in place" class="leadin-checkbox w-4 h-4 rounded text-sage-700 focus:ring-sage-600" />
+                  <span class="text-sm font-medium text-stone-800">Keep the soil in place.</span>
+                </label>
+                <label class="leadin-card flex items-center gap-3 p-3 rounded-xl border border-sand-200 bg-sand-50/60 hover:bg-sage-50/70 cursor-pointer transition">
+                  <input type="checkbox" value="provide a home for wildlife" class="leadin-checkbox w-4 h-4 rounded text-sage-700 focus:ring-sage-600" />
+                  <span class="text-sm font-medium text-stone-800">Provide a home for wildlife.</span>
+                </label>
+                <label class="leadin-card sm:col-span-2 flex items-center gap-3 p-3 rounded-xl border border-sand-200 bg-sand-50/60 hover:bg-sage-50/70 cursor-pointer transition">
+                  <input type="checkbox" value="give local families something to sell" class="leadin-checkbox w-4 h-4 rounded text-sage-700 focus:ring-sage-600" />
+                  <span class="text-sm font-medium text-stone-800">Give local families something to sell.</span>
+                </label>
+              </div>
+              <p id="leadin-limit-msg" class="hidden text-xs text-amberwarm-600 font-medium">You can select up to 2 priorities. Uncheck one to change your choice.</p>
+
+              <!-- Sentence Frame -->
+              <div class="bg-sand-50 p-3.5 rounded-xl border border-sand-200 space-y-2">
+                <label for="leadin-reason" class="block text-xs font-semibold uppercase tracking-wide text-stone-600">Speaking / Writing Frame</label>
+                <input id="leadin-reason" type="text" placeholder="We would choose a tree that can … because …" class="w-full px-3.5 py-2 rounded-xl border border-sand-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sage-600" />
+              </div>
+            </div>
+
+            <hr class="border-sand-200" />
+
+            <!-- Task 1B -->
+            <div class="space-y-3">
+              <h3 class="font-semibold text-stone-900">B. Predict from the title</h3>
+              <p class="text-sm text-stone-600">
+                Read the title <em>The Return of the Huarango</em> and the subtitle. Write two questions you expect the article to answer. Start with <strong>Why did …?</strong> or <strong>How are …?</strong> Keep your questions for the skimming task.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="predict-q1" class="block text-xs font-medium text-stone-600 mb-1">Prediction Question 1</label>
+                  <input id="predict-q1" oninput="syncPredictionQuestions()" type="text" placeholder="Why did …?" class="w-full px-3.5 py-2 rounded-xl border border-sand-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sage-600" />
+                </div>
+                <div>
+                  <label for="predict-q2" class="block text-xs font-medium text-stone-600 mb-1">Prediction Question 2</label>
+                  <input id="predict-q2" oninput="syncPredictionQuestions()" type="text" placeholder="How are …?" class="w-full px-3.5 py-2 rounded-xl border border-sand-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sage-600" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 2: KEY VOCABULARY                                 -->
+        <!-- ========================================================= -->
+        <section id="stage-2" class="bg-white rounded-2xl border border-sand-200 shadow-sm overflow-hidden">
+          <div class="bg-sage-50 border-b border-sand-200 px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sage-700">Stage 2 · Lexical Preparation</span>
+              <h2 class="text-lg sm:text-xl font-bold text-stone-900">2. Key Vocabulary — Meaning and collocations</h2>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white text-sage-800 border border-sage-200">⏱ 8–10 min</span>
+          </div>
+
+          <div class="p-6 space-y-7">
+            <!-- Task 2A: Matching -->
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-semibold text-stone-900">A. Match the words and phrases to their meanings</h3>
+                <span id="vocabA-score" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sand-100 text-stone-700">Score: 0 / 7</span>
+              </div>
+
+              <!-- Reference Definitions Box -->
+              <div class="bg-sand-50 rounded-xl p-4 border border-sand-200 grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-stone-700">
+                <div><strong class="text-sage-800">A.</strong> The variety of living things in an area</div>
+                <div><strong class="text-sage-800">B.</strong> A long period with very little or no rain</div>
+                <div><strong class="text-sage-800">C.</strong> A strip of habitat that connects areas and lets wildlife move between them</div>
+                <div><strong class="text-sage-800">D.</strong> Naturally found in a particular place</div>
+                <div><strong class="text-sage-800">E.</strong> Very dry, with little rain</div>
+                <div><strong class="text-sage-800">F.</strong> Helping a damaged natural environment recover</div>
+                <div><strong class="text-sage-800">G.</strong> The process by which soil is worn away or carried away</div>
+              </div>
+
+              <!-- 7 Matching Rows -->
+              <div id="vocabA-list" class="space-y-2"></div>
+
+              <div class="flex items-center gap-3 pt-1">
+                <button onclick="checkVocabA()" class="px-4 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-sm font-medium shadow-sm transition">
+                  Check Answers (2A)
+                </button>
+                <span id="vocabA-feedback" class="text-sm font-medium"></span>
+              </div>
+            </div>
+
+            <hr class="border-sand-200" />
+
+            <!-- Task 2B: Complete the sentences -->
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-semibold text-stone-900">B. Complete the sentences. Use each verb once.</h3>
+                <span id="vocabB-score" class="text-xs font-bold px-2.5 py-1 rounded-full bg-sand-100 text-stone-700">Score: 0 / 5</span>
+              </div>
+
+              <!-- Word Bank Pill Bar -->
+              <div class="flex flex-wrap items-center gap-2 bg-sage-50/80 p-3 rounded-xl border border-sage-200">
+                <span class="text-xs font-semibold uppercase tracking-wider text-sage-800 mr-1">Word Bank:</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-sage-200 text-xs font-semibold text-sage-900">clear</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-sage-200 text-xs font-semibold text-sage-900">provide</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-sage-200 text-xs font-semibold text-sage-900">reduce</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-sage-200 text-xs font-semibold text-sage-900">restore</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-sage-200 text-xs font-semibold text-sage-900">withstand</span>
+              </div>
+
+              <div id="vocabB-list" class="space-y-2.5 text-sm"></div>
+
+              <div class="flex items-center gap-3 pt-1">
+                <button onclick="checkVocabB()" class="px-4 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-sm font-medium shadow-sm transition">
+                  Check Answers (2B)
+                </button>
+                <span id="vocabB-feedback" class="text-sm font-medium"></span>
+              </div>
+            </div>
+
+            <hr class="border-sand-200" />
+
+            <!-- Task 2C: Explain the connection -->
+            <div class="space-y-3">
+              <h3 class="font-semibold text-stone-900">C. Explain the connection</h3>
+              <p class="text-sm text-stone-600">In pairs, complete one of the sentences below. Give a reason.</p>
+              <div class="space-y-3">
+                <div class="p-3.5 rounded-xl bg-sand-50 border border-sand-200 space-y-2">
+                  <label class="block text-sm font-medium text-stone-800">1. If farmers clear native woodland, erosion may increase because …</label>
+                  <input type="text" placeholder="Type your explanation here..." class="w-full px-3.5 py-2 rounded-xl border border-sand-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sage-600" />
+                </div>
+                <div class="p-3.5 rounded-xl bg-sand-50 border border-sand-200 space-y-2">
+                  <label class="block text-sm font-medium text-stone-800">2. If two patches of woodland are connected by a forest corridor, wildlife can …</label>
+                  <input type="text" placeholder="Type your explanation here..." class="w-full px-3.5 py-2 rounded-xl border border-sand-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sage-600" />
+                </div>
+              </div>
+
+              <div>
+                <button onclick="toggleElement('vocabC-sample')" class="text-xs font-semibold text-sage-700 hover:text-sage-900 underline underline-offset-2">
+                  Show / Hide Sample Answers
+                </button>
+                <div id="vocabC-sample" class="hidden mt-2 p-3.5 rounded-xl bg-sage-50 border border-sage-200 text-xs text-sage-900 space-y-1">
+                  <p><strong>Possible answer 1:</strong> … removing trees can leave the soil less protected (there are no roots to hold the soil in place).</p>
+                  <p><strong>Possible answer 2:</strong> … move safely between the two areas to find food, shelter, and mates.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 3: SKIMMING                                       -->
+        <!-- ========================================================= -->
+        <section id="stage-3" class="bg-white rounded-2xl border border-sand-200 shadow-sm overflow-hidden">
+          <div class="bg-sage-50 border-b border-sand-200 px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sage-700">Stage 3 · Reading for Gist &amp; Structure</span>
+              <h2 class="text-lg sm:text-xl font-bold text-stone-900">3. Skimming — Main idea and text map</h2>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white text-sage-800 border border-sage-200">⏱ 6–7 min</span>
+          </div>
+
+          <div class="p-6 space-y-7">
+            <!-- Task 3A: Choose the best summary -->
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-semibold text-stone-900">A. Choose the best summary</h3>
+                <!-- 90-second timer widget -->
+                <div class="flex items-center gap-2 bg-amberwarm-50 border border-amberwarm-100 px-3 py-1 rounded-xl">
+                  <span id="timer-3a-display" class="font-mono text-sm font-bold text-amberwarm-600">01:30</span>
+                  <button onclick="toggleTimer('3a', 90)" id="timer-3a-btn" class="text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-amberwarm-500 text-white hover:bg-amberwarm-600 transition">Start 90s</button>
+                  <button onclick="resetTimer('3a', 90)" class="text-xs text-stone-500 hover:text-stone-800">Reset</button>
+                </div>
+              </div>
+
+              <p class="text-sm text-stone-600">
+                Read the title and move quickly through the passage. Pay attention to the opening sentences and to shifts in topic. Then choose the best summary and check whether the passage addresses your lead-in questions.
+              </p>
+
+              <!-- Reminder box of student's Lead-in Questions -->
+              <div class="p-3.5 rounded-xl bg-sand-50 border border-sand-200 text-xs space-y-1">
+                <span class="font-semibold text-stone-700 block">Your Lead-in Prediction Questions (Check if answered):</span>
+                <p id="saved-q1-display" class="text-stone-600 italic">1. (No question entered in Stage 1B yet)</p>
+                <p id="saved-q2-display" class="text-stone-600 italic">2. (No question entered in Stage 1B yet)</p>
+              </div>
+
+              <div class="space-y-2.5">
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border border-sand-200 hover:bg-sand-50 cursor-pointer transition">
+                  <input type="radio" name="skim3a" value="A" class="mt-1 w-4 h-4 text-sage-700 focus:ring-sage-600" />
+                  <span class="text-sm text-stone-800"><strong>A.</strong> The article explains why the huarango matters in southern Peru, why it has declined, and how people are trying to bring it back.</span>
+                </label>
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border border-sand-200 hover:bg-sand-50 cursor-pointer transition">
+                  <input type="radio" name="skim3a" value="B" class="mt-1 w-4 h-4 text-sage-700 focus:ring-sage-600" />
+                  <span class="text-sm text-stone-800"><strong>B.</strong> The article focuses on how farmers turn huarango pods and seeds into products for organic markets.</span>
+                </label>
+                <label class="flex items-start gap-3 p-3.5 rounded-xl border border-sand-200 hover:bg-sand-50 cursor-pointer transition">
+                  <input type="radio" name="skim3a" value="C" class="mt-1 w-4 h-4 text-sage-700 focus:ring-sage-600" />
+                  <span class="text-sm text-stone-800"><strong>C.</strong> The article argues that deep roots alone will allow Peru’s desert forests to recover.</span>
+                </label>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button onclick="checkSkim3A()" class="px-4 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-sm font-medium shadow-sm transition">
+                  Check Summary (3A)
+                </button>
+                <span id="skim3a-feedback" class="text-sm font-medium"></span>
+              </div>
+            </div>
+
+            <hr class="border-sand-200" />
+
+            <!-- Task 3B: Map the passage -->
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-semibold text-stone-900">B. Map the passage</h3>
+                <!-- 2-minute timer widget -->
+                <div class="flex items-center gap-2 bg-amberwarm-50 border border-amberwarm-100 px-3 py-1 rounded-xl">
+                  <span id="timer-3b-display" class="font-mono text-sm font-bold text-amberwarm-600">02:00</span>
+                  <button onclick="toggleTimer('3b', 120)" id="timer-3b-btn" class="text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-amberwarm-500 text-white hover:bg-amberwarm-600 transition">Start 2m</button>
+                  <button onclick="resetTimer('3b', 120)" class="text-xs text-stone-500 hover:text-stone-800">Reset</button>
+                </div>
+              </div>
+
+              <p class="text-sm text-stone-600">
+                Match each section to its main focus. Click a short phrase in each section of the passage on the left to highlight what helped you decide.
+              </p>
+
+              <!-- Focus Options Reference -->
+              <div class="bg-sand-50 rounded-xl p-4 border border-sand-200 grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-stone-700">
+                <div><strong class="text-sage-800">A.</strong> A threat that remains and a solution that could work elsewhere</div>
+                <div><strong class="text-sage-800">B.</strong> Turning the tree into a source of income</div>
+                <div><strong class="text-sage-800">C.</strong> Life in a dry environment and what happens when the tree disappears</div>
+                <div><strong class="text-sage-800">D.</strong> Traditional uses, forest loss and efforts to rebuild local support</div>
+              </div>
+
+              <div id="skim3b-list" class="space-y-2.5"></div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button onclick="checkSkim3B()" class="px-4 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-sm font-medium shadow-sm transition">
+                  Check Text Map (3B)
+                </button>
+                <span id="skim3b-feedback" class="text-sm font-medium"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 4: SCANNING                                       -->
+        <!-- ========================================================= -->
+        <section id="stage-4" class="bg-white rounded-2xl border border-sand-200 shadow-sm overflow-hidden">
+          <div class="bg-sage-50 border-b border-sand-200 px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sage-700">Stage 4 · Specific Information &amp; Paraphrase</span>
+              <h2 class="text-lg sm:text-xl font-bold text-stone-900">4. Scanning — Find the evidence</h2>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white text-sage-800 border border-sage-200">⏱ 9–11 min</span>
+          </div>
+
+          <div class="p-6 space-y-8">
+            <!-- Task 4A: Number hunt -->
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-semibold text-stone-900">A. Number hunt</h3>
+                <!-- 2-minute timer widget -->
+                <div class="flex items-center gap-2 bg-amberwarm-50 border border-amberwarm-100 px-3 py-1 rounded-xl">
+                  <span id="timer-4a-display" class="font-mono text-sm font-bold text-amberwarm-600">02:00</span>
+                  <button onclick="toggleTimer('4a', 120)" id="timer-4a-btn" class="text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-amberwarm-500 text-white hover:bg-amberwarm-600 transition">Start 2m</button>
+                  <button onclick="resetTimer('4a', 120)" class="text-xs text-stone-500 hover:text-stone-800">Reset</button>
+                </div>
+              </div>
+
+              <p class="text-sm text-stone-600">
+                Find these four figures in the passage. Write what each figure refers to and record the paragraph number (1–8).
+              </p>
+
+              <div class="overflow-x-auto rounded-xl border border-sand-200">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="bg-sand-100 text-stone-700 text-xs uppercase tracking-wider border-b border-sand-200">
+                      <th class="py-2.5 px-3.5 font-semibold w-36">Figure</th>
+                      <th class="py-2.5 px-3.5 font-semibold">What does it refer to?</th>
+                      <th class="py-2.5 px-3.5 font-semibold w-28">Paragraph</th>
+                    </tr>
+                  </thead>
+                  <tbody id="scan4a-body" class="divide-y divide-sand-200 bg-white"></tbody>
+                </table>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button onclick="checkScan4A()" class="px-4 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-sm font-medium shadow-sm transition">
+                  Check Number Hunt (4A)
+                </button>
+                <span id="scan4a-feedback" class="text-sm font-medium"></span>
+              </div>
+            </div>
+
+            <hr class="border-sand-200" />
+
+            <!-- Task 4B: Follow the paraphrase -->
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-semibold text-stone-900">B. Follow the paraphrase</h3>
+                <!-- 4-minute timer widget -->
+                <div class="flex items-center gap-2 bg-amberwarm-50 border border-amberwarm-100 px-3 py-1 rounded-xl">
+                  <span id="timer-4b-display" class="font-mono text-sm font-bold text-amberwarm-600">04:00</span>
+                  <button onclick="toggleTimer('4b', 240)" id="timer-4b-btn" class="text-xs font-semibold px-2.5 py-0.5 rounded-lg bg-amberwarm-500 text-white hover:bg-amberwarm-600 transition">Start 4m</button>
+                  <button onclick="resetTimer('4b', 240)" class="text-xs text-stone-500 hover:text-stone-800">Reset</button>
+                </div>
+              </div>
+
+              <p class="text-sm text-stone-600">
+                Scan for keywords or similar ideas in the passage. Write <strong class="text-rose-700">NO MORE THAN TWO WORDS</strong> from the passage for each answer and record the paragraph number.
+              </p>
+
+              <div id="scan4b-list" class="space-y-3"></div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button onclick="checkScan4B()" class="px-4 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-sm font-medium shadow-sm transition">
+                  Check Answers &amp; Show Paraphrases (4B)
+                </button>
+                <span id="scan4b-feedback" class="text-sm font-medium"></span>
+              </div>
+
+              <!-- Pair Check Reflection Box -->
+              <div class="mt-4 p-4 rounded-xl bg-sand-50 border border-sand-200 text-xs text-stone-700 space-y-1">
+                <p class="font-semibold text-sage-900">👥 Pair Check:</p>
+                <p>Compare answers with your partner. For two questions, show how the wording changed between the question and the passage (e.g., <em>traditional medicines</em> → <em>herbal remedies</em>).</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Summary Card -->
+        <footer class="bg-sage-800 text-white rounded-2xl p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+          <div>
+            <h3 class="font-serif font-bold text-lg">Lesson Complete?</h3>
+            <p class="text-xs sm:text-sm text-sage-200">Check all auto-graded sections or open the Teacher’s Key to review paraphrases and discussion notes.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button onclick="checkAllSections()" class="px-4 py-2.5 rounded-xl bg-white text-sage-900 font-semibold text-sm hover:bg-sand-100 transition shadow-sm">
+              Grade All Tasks
+            </button>
+            <button onclick="openTeacherModal()" class="px-4 py-2.5 rounded-xl bg-amberwarm-500 text-white font-semibold text-sm hover:bg-amberwarm-600 transition shadow-sm">
+              Open Teacher's Key
+            </button>
+          </div>
+        </footer>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- TEACHER'S KEY & NOTES MODAL                               -->
+  <!-- ========================================================= -->
+  <div id="teacher-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-xl border border-sand-200 overflow-hidden">
+      <div class="bg-sage-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-xs uppercase tracking-wider text-amberwarm-100 font-semibold">Instructor Reference</span>
+          <h2 class="font-serif font-bold text-xl">Teacher’s Answer Key &amp; Debrief Notes</h2>
+        </div>
+        <button onclick="closeTeacherModal()" class="p-1.5 rounded-lg text-sage-200 hover:text-white hover:bg-sage-800 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 text-sm text-stone-800">
+        <!-- Vocabulary Key -->
+        <div class="p-4 rounded-xl bg-sand-50 border border-sand-200 space-y-2">
+          <h3 class="font-bold text-sage-900">2. Key Vocabulary</h3>
+          <p><strong>Task A:</strong> 1–E (arid), 2–D (native), 3–B (drought), 4–G (erosion), 5–F (habitat restoration), 6–C (forest corridor), 7–A (biodiversity).</p>
+          <p><strong>Task B:</strong> 1. clear, 2. withstand, 3. restore, 4. provide, 5. reduce.</p>
+          <p><strong>Task C (possible answers):</strong> Removing trees can leave the soil less protected. / A forest corridor lets wildlife move between the two areas.</p>
+        </div>
+
+        <!-- Skimming Key -->
+        <div class="p-4 rounded-xl bg-sand-50 border border-sand-200 space-y-2">
+          <h3 class="font-bold text-sage-900">3. Skimming</h3>
+          <p><strong>Task A:</strong> <strong>A</strong> (B covers only one part of the passage; C introduces the unsupported claim that deep roots alone are enough).</p>
+          <p><strong>Task B:</strong> Paragraphs 1–2: <strong>C</strong> | Paragraphs 3–4: <strong>D</strong> | Paragraphs 5–6: <strong>B</strong> | Paragraphs 7–8: <strong>A</strong>.</p>
+        </div>
+
+        <!-- Scanning A Key -->
+        <div class="p-4 rounded-xl bg-sand-50 border border-sand-200 space-y-2">
+          <h3 class="font-bold text-sage-900">4A. Scanning — Number Hunt</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>2,000 kilometres</strong> (Para 1): The length of the desert strip along Peru’s south coast.</li>
+            <li><strong>50–80 metres</strong> (Para 1): How far down the huarango’s roots can reach.</li>
+            <li><strong>99 per cent</strong> (Para 4): The share of the forest from 1,000 years ago that has disappeared.</li>
+            <li><strong>13 years</strong> (Para 6): How long Benevides has been planting huarango trees.</li>
+          </ul>
+        </div>
+
+        <!-- Scanning B Key -->
+        <div class="p-4 rounded-xl bg-sand-50 border border-sand-200 space-y-2">
+          <h3 class="font-bold text-sage-900">4B. Scanning — Follow the Paraphrase</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-sand-300 text-stone-600">
+                  <th class="py-1.5 pr-2">#</th>
+                  <th class="py-1.5 pr-2">Answer</th>
+                  <th class="py-1.5 pr-2">Para</th>
+                  <th class="py-1.5">Paraphrase to check</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-sand-200">
+                <tr><td class="py-1.5">1</td><td class="font-bold text-sage-800">bark</td><td>3</td><td>traditional medicines → <em>herbal remedies</em></td></tr>
+                <tr><td class="py-1.5">2</td><td class="font-bold text-sage-800">charcoal</td><td>3</td><td>prepare food and keep people warm → <em>cooking and heating</em></td></tr>
+                <tr><td class="py-1.5">3</td><td class="font-bold text-sage-800">huarango festival</td><td>4</td><td>make local people proud again → <em>reinstate a sense of pride</em></td></tr>
+                <tr><td class="py-1.5">4</td><td class="font-bold text-sage-800">flour</td><td>5</td><td>grinding the pods → <em>the pods can be ground</em></td></tr>
+                <tr><td class="py-1.5">5</td><td class="font-bold text-sage-800">Lima</td><td>6</td><td>sell his huarango products → <em>sells these products at an organic farmers’ market</em></td></tr>
+                <tr><td class="py-1.5">6</td><td class="font-bold text-sage-800">evaporation</td><td>7</td><td>help farms use less water → <em>reduce their water usage</em></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Debrief Tip -->
+        <div class="p-4 rounded-xl bg-amberwarm-50 border border-amberwarm-100 text-xs text-stone-800 space-y-1">
+          <h4 class="font-bold text-amberwarm-600 uppercase tracking-wide">Exam Strategy Debrief Note</h4>
+          <p>Compare two scanning strategies with students: In <strong>4A</strong>, the number <em>13</em> acts as a visual anchor to locate the line immediately, while surrounding words explain what it refers to. In <strong>4B</strong>, the phrase <em>traditional medicines</em> leads to the synonym <em>herbal remedies</em>, and the clue <em>together with its leaves</em> helps isolate <strong>bark</strong> out of the two tree parts mentioned.</p>
+        </div>
+      </div>
+
+      <div class="bg-sand-100 px-6 py-3 flex justify-end border-t border-sand-200">
+        <button onclick="closeTeacherModal()" class="px-4 py-2 rounded-xl bg-sage-800 text-white text-sm font-medium hover:bg-sage-900 transition">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal (No native confirm()) -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-sand-200 space-y-4">
+      <h3 class="font-bold text-lg text-stone-900">Reset all answers?</h3>
+      <p class="text-sm text-stone-600">This will clear your selected options, typed responses, highlights, and reset the score to 0.</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeResetConfirm()" class="px-4 py-2 rounded-xl border border-sand-300 text-stone-700 text-sm font-medium hover:bg-sand-50">Cancel</button>
+        <button onclick="confirmResetAll()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-medium hover:bg-rose-700">Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       DATA DEFINITIONS
+       ===================================================================== */
+    const vocabAData = [
+      { id: 1, term: 'arid', answer: 'E' },
+      { id: 2, term: 'native', answer: 'D' },
+      { id: 3, term: 'drought', answer: 'B' },
+      { id: 4, term: 'erosion', answer: 'G' },
+      { id: 5, term: 'habitat restoration', answer: 'F' },
+      { id: 6, term: 'forest corridor', answer: 'C' },
+      { id: 7, term: 'biodiversity', answer: 'A' }
+    ];
+
+    const vocabBData = [
+      { id: 1, before: 'Farmers sometimes', after: 'woodland to make space for crops.', answer: 'clear' },
+      { id: 2, before: 'Deep roots can help a tree', after: 'years of drought.', answer: 'withstand' },
+      { id: 3, before: 'Planting native trees can help', after: 'a damaged habitat.', answer: 'restore' },
+      { id: 4, before: 'A strip of woodland can', after: 'a refuge for insects.', answer: 'provide' },
+      { id: 5, before: 'Planting more trees may help farms', after: 'water usage.', answer: 'reduce' }
+    ];
+
+    const skim3BData = [
+      { id: '1-2', label: 'Paragraphs 1–2', answer: 'C' },
+      { id: '3-4', label: 'Paragraphs 3–4', answer: 'D' },
+      { id: '5-6', label: 'Paragraphs 5–6', answer: 'B' },
+      { id: '7-8', label: 'Paragraphs 7–8', answer: 'A' }
+    ];
+
+    const scan4AData = [
+      {
+        id: 'f1',
+        figure: '2,000 kilometres',
+        para: '1',
+        model: 'The length of the desert strip along Peru’s south coast',
+        placeholder: 'e.g. Length of the desert strip...'
+      },
+      {
+        id: 'f2',
+        figure: '50–80 metres',
+        para: '1',
+        model: 'How far down the huarango’s roots can reach',
+        placeholder: 'e.g. Depth of the tree’s roots...'
+      },
+      {
+        id: 'f3',
+        figure: '99 per cent',
+        para: '4',
+        model: 'The share of the forest from 1,000 years ago that has disappeared',
+        placeholder: 'e.g. Share of forest already gone...'
+      },
+      {
+        id: 'f4',
+        figure: '13 years',
+        para: '6',
+        model: 'How long Benevides has been planting huarango trees',
+        placeholder: 'e.g. Years Benevides has planted trees...'
+      }
+    ];
+
+    const scan4BData = [
+      {
+        id: 1,
+        question: 'Which part of the tree, together with its leaves, was used to make traditional medicines?',
+        answers: ['bark'],
+        para: '3',
+        paraphrase: 'traditional medicines → herbal remedies'
+      },
+      {
+        id: 2,
+        question: 'What was made from the branches and used to prepare food and keep people warm?',
+        answers: ['charcoal'],
+        para: '3',
+        paraphrase: 'prepare food and keep people warm → cooking and heating'
+      },
+      {
+        id: 3,
+        question: 'What did Whaley start to make local people proud of their natural heritage again?',
+        answers: ['huarango festival', 'a huarango festival'],
+        para: '4',
+        paraphrase: 'make local people proud again → reinstate a sense of pride'
+      },
+      {
+        id: 4,
+        question: 'What ingredient for cakes can be made by grinding the pods?',
+        answers: ['flour'],
+        para: '5',
+        paraphrase: 'grinding the pods → the pods can be ground'
+      },
+      {
+        id: 5,
+        question: 'In which city does Alberto Benevides sell his huarango products?',
+        answers: ['lima'],
+        para: '6',
+        paraphrase: 'sell his huarango products → sells these products at an organic farmers’ market'
+      },
+      {
+        id: 6,
+        question: 'What process does Whaley expect extra woodland to slow down, helping farms use less water?',
+        answers: ['evaporation'],
+        para: '7',
+        paraphrase: 'help farms use less water → reduce their water usage'
+      }
+    ];
+
+    /* Score state across auto-graded tasks (Max = 7 + 5 + 1 + 4 + 4 + 6 = 27 -> plus 1 bonus or exact 27) */
+    const sectionScores = {
+      vocabA: 0, // out of 7
+      vocabB: 0, // out of 5
+      skim3A: 0, // out of 1
+      skim3B: 0, // out of 4
+      scan4A: 0, // out of 4 (paragraph checks)
+      scan4B: 0  // out of 6
+    };
+    const MAX_SCORE = 27;
+
+    /* =====================================================================
+       INITIALIZATION & RENDERING
+       ===================================================================== */
+    function initApp() {
+      document.getElementById('global-score').textContent = `0 / ${MAX_SCORE}`;
+
+      // Render Vocabulary A
+      const vocabAContainer = document.getElementById('vocabA-list');
+      vocabAContainer.innerHTML = vocabAData.map(item => `
+        <div id="vocabA-row-${item.id}" class="flex items-center justify-between gap-3 p-2.5 rounded-xl border border-sand-200 bg-white transition">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-sage-100 text-sage-800 text-xs font-bold flex items-center justify-center">${item.id}</span>
+            <span class="text-sm font-semibold text-stone-800">${item.term}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="vocabA-sel-${item.id}" class="px-3 py-1.5 rounded-xl border border-sand-300 bg-sand-50 text-sm font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-sage-600">
+              <option value="">Select meaning…</option>
+              <option value="A">A. Variety of living things</option>
+              <option value="B">B. Long period with little rain</option>
+              <option value="C">C. Strip of habitat connecting areas</option>
+              <option value="D">D. Naturally found in a place</option>
+              <option value="E">E. Very dry, with little rain</option>
+              <option value="F">F. Helping damaged nature recover</option>
+              <option value="G">G. Soil worn or carried away</option>
+            </select>
+            <span id="vocabA-icon-${item.id}" class="w-5 text-center text-sm font-bold"></span>
+          </div>
+        </div>
+      `).join('');
+
+      // Render Vocabulary B
+      const vocabBContainer = document.getElementById('vocabB-list');
+      vocabBContainer.innerHTML = vocabBData.map(item => `
+        <div id="vocabB-row-${item.id}" class="p-3 rounded-xl border border-sand-200 bg-sand-50/50 flex flex-wrap items-center gap-1.5 transition">
+          <span class="font-bold text-sage-800 mr-1">${item.id}.</span>
+          <span>${item.before}</span>
+          <select id="vocabB-sel-${item.id}" class="px-2.5 py-1 rounded-lg border border-sand-300 bg-white font-semibold text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage-600">
+            <option value="">---</option>
+            <option value="clear">clear</option>
+            <option value="provide">provide</option>
+            <option value="reduce">reduce</option>
+            <option value="restore">restore</option>
+            <option value="withstand">withstand</option>
+          </select>
+          <span>${item.after}</span>
+          <span id="vocabB-icon-${item.id}" class="ml-auto text-sm font-bold"></span>
+        </div>
+      `).join('');
+
+      // Render Skimming 3B
+      const skim3BContainer = document.getElementById('skim3b-list');
+      skim3BContainer.innerHTML = skim3BData.map(item => `
+        <div id="skim3b-row-${item.id}" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border border-sand-200 bg-white transition">
+          <span class="text-sm font-bold text-sage-900">${item.label}</span>
+          <div class="flex items-center gap-2">
+            <select id="skim3b-sel-${item.id}" class="w-full sm:w-auto px-3 py-1.5 rounded-xl border border-sand-300 bg-sand-50 text-xs sm:text-sm font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-sage-600">
+              <option value="">Select main focus…</option>
+              <option value="A">A. Threat that remains &amp; solution elsewhere</option>
+              <option value="B">B. Turning the tree into a source of income</option>
+              <option value="C">C. Life in dry environment &amp; tree disappearance</option>
+              <option value="D">D. Traditional uses, forest loss &amp; local support</option>
+            </select>
+            <span id="skim3b-icon-${item.id}" class="w-5 text-center text-sm font-bold"></span>
+          </div>
+        </div>
+      `).join('');
+
+      // Render Scanning 4A
+      const scan4ABody = document.getElementById('scan4a-body');
+      scan4ABody.innerHTML = scan4AData.map(item => `
+        <tr id="scan4a-row-${item.id}" class="transition">
+          <td class="py-3 px-3.5 font-bold text-sage-900 align-top">${item.figure}</td>
+          <td class="py-3 px-3.5 align-top space-y-1.5">
+            <input id="scan4a-text-${item.id}" type="text" placeholder="${item.placeholder}" class="w-full px-3 py-1.5 rounded-lg border border-sand-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-sage-600" />
+            <p id="scan4a-model-${item.id}" class="hidden text-xs text-sage-800 bg-sage-50 px-2.5 py-1 rounded-lg border border-sage-200">
+              <strong>Key:</strong> ${item.model}
+            </p>
+          </td>
+          <td class="py-3 px-3.5 align-top">
+            <div class="flex items-center gap-1.5">
+              <select id="scan4a-para-${item.id}" class="px-2 py-1.5 rounded-lg border border-sand-300 bg-sand-50 text-xs sm:text-sm font-semibold">
+                <option value="">Para</option>
+                ${[1,2,3,4,5,6,7,8].map(n => `<option value="${n}">${n}</option>`).join('')}
+              </select>
+              <span id="scan4a-icon-${item.id}" class="text-sm font-bold"></span>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      // Render Scanning 4B
+      const scan4BContainer = document.getElementById('scan4b-list');
+      scan4BContainer.innerHTML = scan4BData.map(item => `
+        <div id="scan4b-card-${item.id}" class="p-4 rounded-xl border border-sand-200 bg-sand-50/40 space-y-2.5 transition">
+          <div class="flex items-start gap-2">
+            <span class="w-6 h-6 rounded-lg bg-sage-700 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${item.id}</span>
+            <p class="text-sm font-medium text-stone-900">${item.question}</p>
+          </div>
+          <div class="pl-8 flex flex-wrap items-center gap-2.5">
+            <div class="flex-1 min-w-[180px]">
+              <input id="scan4b-ans-${item.id}" oninput="checkWordLimit(this, ${item.id})" type="text" placeholder="Max 2 words..." class="w-full px-3 py-1.5 rounded-xl border border-sand-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-sage-600" />
+            </div>
+            <select id="scan4b-para-${item.id}" class="px-2.5 py-1.5 rounded-xl border border-sand-300 bg-white text-xs sm:text-sm font-medium">
+              <option value="">Para #</option>
+              ${[1,2,3,4,5,6,7,8].map(n => `<option value="${n}">Para ${n}</option>`).join('')}
+            </select>
+            <span id="scan4b-icon-${item.id}" class="text-sm font-bold"></span>
+          </div>
+          <p id="scan4b-warn-${item.id}" class="hidden pl-8 text-xs font-semibold text-rose-600">⚠️ Word limit warning: Use NO MORE THAN TWO WORDS.</p>
+          <div id="scan4b-hint-${item.id}" class="hidden pl-8 text-xs text-sage-900 bg-sage-50 border border-sage-200 rounded-lg p-2">
+            <strong>Answer:</strong> <span class="uppercase font-bold">${item.answers[0]}</span> (Para ${item.para}) · <strong>Paraphrase:</strong> <em>${item.paraphrase}</em>
+          </div>
+        </div>
+      `).join('');
+
+      // Attach click-to-highlight listener on passage sentences
+      document.querySelectorAll('.passage-sentence').forEach(span => {
+        span.addEventListener('click', () => {
+          span.classList.toggle('highlight-mark');
+        });
+      });
+
+      // Attach Lead-in checkbox max-2 constraint
+      const leadinBoxes = document.querySelectorAll('.leadin-checkbox');
+      leadinBoxes.forEach(box => {
+        box.addEventListener('change', () => {
+          const checked = document.querySelectorAll('.leadin-checkbox:checked');
+          const limitMsg = document.getElementById('leadin-limit-msg');
+          if (checked.length > 2) {
+            box.checked = false;
+            limitMsg.classList.remove('hidden');
+          } else {
+            limitMsg.classList.add('hidden');
+          }
+          const finalCount = document.querySelectorAll('.leadin-checkbox:checked').length;
+          document.getElementById('leadin-count-badge').textContent = `${finalCount} / 2 selected`;
+
+          // Update card border style
+          document.querySelectorAll('.leadin-card').forEach(card => {
+            const cb = card.querySelector('input');
+            if (cb.checked) {
+              card.classList.add('border-sage-600', 'bg-sage-50');
+              card.classList.remove('border-sand-200', 'bg-sand-50/60');
+            } else {
+              card.classList.remove('border-sage-600', 'bg-sage-50');
+              card.classList.add('border-sand-200', 'bg-sand-50/60');
+            }
+          });
+        });
+      });
+    }
+
+    /* =====================================================================
+       PASSAGE PANEL & UI HELPERS
+       ===================================================================== */
+    function togglePassagePanel() {
+      const panel = document.getElementById('passage-panel');
+      const tasks = document.getElementById('tasks-column');
+      const label = document.getElementById('toggle-passage-label');
+
+      if (panel.classList.contains('hidden')) {
+        panel.classList.remove('hidden');
+        tasks.classList.remove('lg:col-span-12', 'max-w-4xl', 'mx-auto');
+        tasks.classList.add('lg:col-span-7');
+        label.textContent = 'Hide Text';
+      } else {
+        panel.classList.add('hidden');
+        tasks.classList.remove('lg:col-span-7');
+        tasks.classList.add('lg:col-span-12', 'max-w-4xl', 'mx-auto');
+        label.textContent = 'Show Text';
+      }
+    }
+
+    function clearHighlights() {
+      document.querySelectorAll('.highlight-mark').forEach(el => el.classList.remove('highlight-mark'));
+    }
+
+    function syncPredictionQuestions() {
+      const q1 = document.getElementById('predict-q1').value.trim();
+      const q2 = document.getElementById('predict-q2').value.trim();
+      document.getElementById('saved-q1-display').textContent = q1 ? `1. ${q1}` : '1. (No question entered in Stage 1B yet)';
+      document.getElementById('saved-q2-display').textContent = q2 ? `2. ${q2}` : '2. (No question entered in Stage 1B yet)';
+    }
+
+    function toggleElement(id) {
+      document.getElementById(id).classList.toggle('hidden');
+    }
+
+    function updateGlobalScore() {
+      const total = Object.values(sectionScores).reduce((acc, v) => acc + v, 0);
+      document.getElementById('global-score').textContent = `${total} / ${MAX_SCORE}`;
+    }
+
+    /* =====================================================================
+       TIMERS FOR SKIMMING & SCANNING
+       ===================================================================== */
+    const timers = {};
+
+    function formatSeconds(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const s = (sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function toggleTimer(key, defaultSeconds) {
+      const btn = document.getElementById(`timer-${key}-btn`);
+      const display = document.getElementById(`timer-${key}-display`);
+
+      if (!timers[key]) {
+        timers[key] = { remaining: defaultSeconds, interval: null };
+      }
+
+      if (timers[key].interval) {
+        clearInterval(timers[key].interval);
+        timers[key].interval = null;
+        btn.textContent = 'Resume';
+      } else {
+        if (timers[key].remaining <= 0) {
+          timers[key].remaining = defaultSeconds;
+        }
+        btn.textContent = 'Pause';
+        timers[key].interval = setInterval(() => {
+          timers[key].remaining--;
+          display.textContent = formatSeconds(Math.max(0, timers[key].remaining));
+          if (timers[key].remaining <= 0) {
+            clearInterval(timers[key].interval);
+            timers[key].interval = null;
+            btn.textContent = 'Time Up!';
+            display.classList.add('text-rose-600');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer(key, defaultSeconds) {
+      if (timers[key] && timers[key].interval) {
+        clearInterval(timers[key].interval);
+      }
+      timers[key] = { remaining: defaultSeconds, interval: null };
+      const display = document.getElementById(`timer-${key}-display`);
+      const btn = document.getElementById(`timer-${key}-btn`);
+      display.textContent = formatSeconds(defaultSeconds);
+      display.classList.remove('text-rose-600');
+      btn.textContent = defaultSeconds === 90 ? 'Start 90s' : `Start ${defaultSeconds / 60}m`;
+    }
+
+    /* =====================================================================
+       AUTO-GRADING FUNCTIONS
+       ===================================================================== */
+    function checkVocabA() {
+      let score = 0;
+      vocabAData.forEach(item => {
+        const sel = document.getElementById(`vocabA-sel-${item.id}`);
+        const row = document.getElementById(`vocabA-row-${item.id}`);
+        const icon = document.getElementById(`vocabA-icon-${item.id}`);
+
+        row.classList.remove('border-emerald-400', 'bg-emerald-50/40', 'border-rose-300', 'bg-rose-50/40');
+        if (sel.value === item.answer) {
+          score++;
+          row.classList.add('border-emerald-400', 'bg-emerald-50/40');
+          icon.textContent = '✓';
+          icon.className = 'w-5 text-center text-sm font-bold text-emerald-600';
+        } else {
+          row.classList.add('border-rose-300', 'bg-rose-50/40');
+          icon.textContent = '✗';
+          icon.className = 'w-5 text-center text-sm font-bold text-rose-600';
+        }
+      });
+      sectionScores.vocabA = score;
+      document.getElementById('vocabA-score').textContent = `Score: ${score} / 7`;
+      const fb = document.getElementById('vocabA-feedback');
+      fb.textContent = score === 7 ? 'Perfect match! All 7 meanings correct.' : `You got ${score} out of 7 correct.`;
+      fb.className = score === 7 ? 'text-sm font-semibold text-emerald-700' : 'text-sm font-medium text-amberwarm-600';
+      updateGlobalScore();
+    }
+
+    function checkVocabB() {
+      let score = 0;
+      vocabBData.forEach(item => {
+        const sel = document.getElementById(`vocabB-sel-${item.id}`);
+        const row = document.getElementById(`vocabB-row-${item.id}`);
+        const icon = document.getElementById(`vocabB-icon-${item.id}`);
+
+        row.classList.remove('border-emerald-400', 'bg-emerald-50/50', 'border-rose-300', 'bg-rose-50/50');
+        if (sel.value === item.answer) {
+          score++;
+          row.classList.add('border-emerald-400', 'bg-emerald-50/50');
+          icon.textContent = '✓';
+          icon.className = 'ml-auto text-sm font-bold text-emerald-600';
+        } else {
+          row.classList.add('border-rose-300', 'bg-rose-50/50');
+          icon.textContent = '✗';
+          icon.className = 'ml-auto text-sm font-bold text-rose-600';
+        }
+      });
+      sectionScores.vocabB = score;
+      document.getElementById('vocabB-score').textContent = `Score: ${score} / 5`;
+      const fb = document.getElementById('vocabB-feedback');
+      fb.textContent = score === 5 ? 'Excellent! All collocations correct.' : `You got ${score} out of 5 correct.`;
+      fb.className = score === 5 ? 'text-sm font-semibold text-emerald-700' : 'text-sm font-medium text-amberwarm-600';
+      updateGlobalScore();
+    }
+
+    function checkSkim3A() {
+      const selected = document.querySelector('input[name="skim3a"]:checked');
+      const fb = document.getElementById('skim3a-feedback');
+      if (!selected) {
+        fb.textContent = 'Please choose A, B, or C first.';
+        fb.className = 'text-sm font-medium text-rose-600';
+        return;
+      }
+      if (selected.value === 'A') {
+        sectionScores.skim3A = 1;
+        fb.textContent = '✓ Correct! A captures the full arc of the passage.';
+        fb.className = 'text-sm font-semibold text-emerald-700';
+      } else if (selected.value === 'B') {
+        sectionScores.skim3A = 0;
+        fb.textContent = '✗ Not quite. B only covers one detail (Paragraphs 5–6).';
+        fb.className = 'text-sm font-medium text-rose-600';
+      } else {
+        sectionScores.skim3A = 0;
+        fb.textContent = '✗ Not quite. C introduces an unsupported claim that deep roots alone are enough.';
+        fb.className = 'text-sm font-medium text-rose-600';
+      }
+      updateGlobalScore();
+    }
+
+    function checkSkim3B() {
+      let score = 0;
+      skim3BData.forEach(item => {
+        const sel = document.getElementById(`skim3b-sel-${item.id}`);
+        const row = document.getElementById(`skim3b-row-${item.id}`);
+        const icon = document.getElementById(`skim3b-icon-${item.id}`);
+
+        row.classList.remove('border-emerald-400', 'bg-emerald-50/40', 'border-rose-300', 'bg-rose-50/40');
+        if (sel.value === item.answer) {
+          score++;
+          row.classList.add('border-emerald-400', 'bg-emerald-50/40');
+          icon.textContent = '✓';
+          icon.className = 'w-5 text-center text-sm font-bold text-emerald-600';
+        } else {
+          row.classList.add('border-rose-300', 'bg-rose-50/40');
+          icon.textContent = '✗';
+          icon.className = 'w-5 text-center text-sm font-bold text-rose-600';
+        }
+      });
+      sectionScores.skim3B = score;
+      const fb = document.getElementById('skim3b-feedback');
+      fb.textContent = score === 4 ? '✓ All 4 paragraph sections mapped accurately!' : `You mapped ${score} out of 4 sections correctly.`;
+      fb.className = score === 4 ? 'text-sm font-semibold text-emerald-700' : 'text-sm font-medium text-amberwarm-600';
+      updateGlobalScore();
+    }
+
+    function checkScan4A() {
+      let paraScore = 0;
+      scan4AData.forEach(item => {
+        const paraSel = document.getElementById(`scan4a-para-${item.id}`);
+        const icon = document.getElementById(`scan4a-icon-${item.id}`);
+        const modelEl = document.getElementById(`scan4a-model-${item.id}`);
+
+        modelEl.classList.remove('hidden');
+        if (paraSel.value === item.para) {
+          paraScore++;
+          icon.textContent = '✓';
+          icon.className = 'text-sm font-bold text-emerald-600';
+        } else {
+          icon.textContent = `✗ (${item.para})`;
+          icon.className = 'text-xs font-bold text-rose-600';
+        }
+      });
+      sectionScores.scan4A = paraScore;
+      const fb = document.getElementById('scan4a-feedback');
+      fb.textContent = `Paragraphs located: ${paraScore} / 4. Compare your descriptions with the Key above.`;
+      fb.className = paraScore === 4 ? 'text-sm font-semibold text-emerald-700' : 'text-sm font-medium text-amberwarm-600';
+      updateGlobalScore();
+    }
+
+    function checkWordLimit(inputEl, id) {
+      const words = inputEl.value.trim().split(/\s+/).filter(Boolean);
+      const warn = document.getElementById(`scan4b-warn-${id}`);
+      if (words.length > 2) {
+        warn.classList.remove('hidden');
+      } else {
+        warn.classList.add('hidden');
+      }
+    }
+
+    function checkScan4B() {
+      let score = 0;
+      scan4BData.forEach(item => {
+        const ansInput = document.getElementById(`scan4b-ans-${item.id}`);
+        const paraSel = document.getElementById(`scan4b-para-${item.id}`);
+        const card = document.getElementById(`scan4b-card-${item.id}`);
+        const icon = document.getElementById(`scan4b-icon-${item.id}`);
+        const hint = document.getElementById(`scan4b-hint-${item.id}`);
+
+        const userText = ansInput.value.trim().toLowerCase().replace(/[.,!?]/g, '');
+        const isWordMatch = item.answers.includes(userText);
+        const isParaMatch = paraSel.value === item.para;
+
+        hint.classList.remove('hidden');
+        card.classList.remove('border-emerald-400', 'bg-emerald-50/40', 'border-rose-300', 'bg-rose-50/40');
+
+        if (isWordMatch && isParaMatch) {
+          score++;
+          card.classList.add('border-emerald-400', 'bg-emerald-50/40');
+          icon.textContent = '✓';
+          icon.className = 'text-sm font-bold text-emerald-600';
+        } else if (isWordMatch && !isParaMatch) {
+          card.classList.add('border-amberwarm-500', 'bg-amberwarm-50/40');
+          icon.textContent = '✓ word / check para';
+          icon.className = 'text-xs font-bold text-amberwarm-600';
+        } else {
+          card.classList.add('border-rose-300', 'bg-rose-50/40');
+          icon.textContent = '✗';
+          icon.className = 'text-sm font-bold text-rose-600';
+        }
+      });
+      sectionScores.scan4B = score;
+      const fb = document.getElementById('scan4b-feedback');
+      fb.textContent = `Exact word + paragraph matches: ${score} / 6.`;
+      fb.className = score === 6 ? 'text-sm font-semibold text-emerald-700' : 'text-sm font-medium text-amberwarm-600';
+      updateGlobalScore();
+    }
+
+    function checkAllSections() {
+      checkVocabA();
+      checkVocabB();
+      checkSkim3A();
+      checkSkim3B();
+      checkScan4A();
+      checkScan4B();
+    }
+
+    /* =====================================================================
+       MODALS & RESET
+       ===================================================================== */
+    function openTeacherModal() {
+      document.getElementById('teacher-modal').classList.remove('hidden');
+    }
+    function closeTeacherModal() {
+      document.getElementById('teacher-modal').classList.add('hidden');
+    }
+
+    function openResetConfirm() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+    function closeResetConfirm() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+    function confirmResetAll() {
+      // Clear inputs and selects
+      document.querySelectorAll('input[type="text"]').forEach(i => i.value = '');
+      document.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(i => i.checked = false);
+      document.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+
+      // Reset Lead-in UI
+      document.getElementById('leadin-count-badge').textContent = '0 / 2 selected';
+      document.getElementById('leadin-limit-msg').classList.add('hidden');
+      document.querySelectorAll('.leadin-card').forEach(card => {
+        card.classList.remove('border-sage-600', 'bg-sage-50');
+        card.classList.add('border-sand-200', 'bg-sand-50/60');
+      });
+      syncPredictionQuestions();
+
+      // Clear highlights & timers
+      clearHighlights();
+      resetTimer('3a', 90);
+      resetTimer('3b', 120);
+      resetTimer('4a', 120);
+      resetTimer('4b', 240);
+
+      // Re-render auto-graded cards clean
+      Object.keys(sectionScores).forEach(k => sectionScores[k] = 0);
+      initApp();
+      updateGlobalScore();
+
+      ['vocabA-feedback', 'vocabB-feedback', 'skim3a-feedback', 'skim3b-feedback', 'scan4a-feedback', 'scan4b-feedback'].forEach(id => {
+        document.getElementById(id).textContent = '';
+      });
+
+      closeResetConfirm();
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
